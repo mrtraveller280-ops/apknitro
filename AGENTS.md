@@ -53,7 +53,7 @@ example of the right order.
   one-red-element rule, which otherwise still holds. Do not "fix" the
   header back to navy or the active nav back to white.
 - Right side: search magnifier icon opens an INLINE expanding field in
-  the header with live results from the 10 apps (name/category match,
+  the header with live results from the 6 apps (name/category match,
   dropdown updates as you type, debounced ~120ms; Escape / clicking
   outside closes; arrow keys + Enter navigate results; Enter with text
   goes to /search/?q=…). The /search/ link is only the no-JS fallback
@@ -113,7 +113,10 @@ example of the right order.
    Flat look: no gradients, no glass, no shadows except the button.
 8. ApkNitro is an APK site, not a mod APK site (2026-12-01, owner
    decision): no mod apps, no Mods page/nav, no "mod" wording anywhere
-   on the site. Official APKs only.
+   on the site. Official APKs only. Only apps available on the Google
+   Play Store are listed (2026-12-01, owner decision) — Pikashow,
+   MovieBox, Dooflix and Castle were removed for not being on the
+   Play Store.
 9. Sticky bottom download bar in the thumb zone — the SAME button
    relocated when the primary scrolls out of view, not a second CTA.
 10. Page budget ≤1 MB, WebP icons, two fonts only.
@@ -123,10 +126,9 @@ example of the right order.
 - Real icons live in `src/assets/icons/<slug>.webp` (512×512 WebP),
   real carousel banners in `src/assets/banners/<slug>.webp` (2:1 WebP),
   wired via `icon` / `banner` in `src/data/apps.json`. The generator
-  copies both folders into `dist/assets/`. 9 of 10 icons are the apps'
-  real store icons; MovieBox's icon is generated (no single real icon
-  exists — its store listings disagree). 3 banners are real Play
-  screenshots (Shadow Fight 2, CapCut, Netflix); the other 7 are
+  copies both folders into `dist/assets/`. All 6 icons are the apps'
+  real store icons. 3 banners are real Play
+  screenshots (Shadow Fight 2, CapCut, Netflix); the other 3 are
   generated. Generated assets are marked as such in the build report,
   never passed off as real.
 - The coloured initials tile (`icon_colour` + `icon_initials`) stays

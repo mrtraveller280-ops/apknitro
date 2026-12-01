@@ -21,7 +21,7 @@ const apps = data.apps;
 const byDownloads = [...apps].sort((x, y) => parseDownloads(y.download_count) - parseDownloads(x.download_count));
 // Top charts order, shared by the homepage Top charts section and the
 // /charts/ page — computed once, deterministic. The homepage section
-// shows the first 6; the /charts/ page shows all 10 in this same order
+// shows the first 6; the /charts/ page shows all 6 in this same order
 // (first 6 identical, then the remaining apps in download order).
 const topCharts = byDownloads.slice(2, 8);
 const chartsPageOrder = [...topCharts, ...byDownloads.filter((a) => !topCharts.includes(a))];

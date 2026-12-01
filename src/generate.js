@@ -90,7 +90,6 @@ const NAV_ICONS = {
   home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
   apps: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>',
   games: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 5 5v2a3 3 0 0 1-5.4 1.8L15.5 15h-7l-1.1 1.8A3 3 0 0 1 2 15v-2a5 5 0 0 1 5-5Z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16.2" cy="11.4" r=".7" fill="currentColor" stroke="none"/><circle cx="18.2" cy="13.4" r=".7" fill="currentColor" stroke="none"/></svg>',
-  mods: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
   charts: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="20" x2="5" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="19" y1="20" x2="19" y2="14"/></svg>',
 };
 const CHEV_LEFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 5 8 12 15 19"/></svg>';
@@ -112,7 +111,7 @@ const HS_DATA = '<script type="application/json" id="hs-data">'
 function header(active) {
   const nav = [
     ['/', 'Home', 'home'], ['/apps/', 'Apps', 'apps'], ['/games/', 'Games', 'games'],
-    ['/mods/', 'Mods', 'mods'], ['/charts/', 'Top charts', 'charts'],
+    ['/charts/', 'Top charts', 'charts'],
   ].map(([href, label, icon]) =>
     `<a href="${href}"${active === href ? ' aria-current="page"' : ''}>${NAV_ICONS[icon]}${label}</a>`).join('');
   return `<header class="s-header"><div class="inner wrap">
@@ -172,7 +171,6 @@ function footer() {
       <ul>
         <li><a href="/apps/">All apps</a></li>
         <li><a href="/games/">Games</a></li>
-        <li><a href="/mods/">Mods</a></li>
         <li><a href="/charts/">Top charts</a></li>
         <li><a href="/search/">Search</a></li>
       </ul>
@@ -231,7 +229,7 @@ function rowHTML(a, opts) {
   // The name+meta is ONE block link (min-height 44px via CSS) so the
   // row's main tap target is a proper target; the Download control
   // stays a separate sibling link — never nested links.
-  return `<div class="row" data-name="${esc((a.name + ' ' + a.category + ' ' + (a.tags || []).join(' ')).toLowerCase())}" data-cat="${esc(a.category)}" data-mod="${a.signed_type === 'mod' ? '1' : '0'}">`
+  return `<div class="row" data-name="${esc((a.name + ' ' + a.category + ' ' + (a.tags || []).join(' ')).toLowerCase())}" data-cat="${esc(a.category)}">`
     + rank
     + `<div class="ic" style="background:${esc(a.icon_colour)}">${tileInner(a, true)}</div>`
     + `<a class="tx" href="/apps/${esc(a.slug)}/"><span class="nm">${esc(a.name)}</span>`
@@ -268,19 +266,9 @@ function appPage(a, allApps) {
   if (a.review_count !== 'tbd') stats.push(`${esc(a.review_count)} reviews`);
   if (a.download_count !== 'tbd') stats.push(`<b>${esc(a.download_count)}</b> downloads`);
   stats.push(`<b>${esc(size)}</b>`);
-  const isMod = a.signed_type === 'mod';
-  const trustVariant = isMod
-    ? '<br><span class="warn">Re-signed by uploader — scan result only.</span> This mod APK does not match the developer\u2019s original signature. Play Protect may warn on install — that is expected for a re-signed file.'
+  const trustVariant = a.signed_type === 'play-signed'
+    ? '<br><span class="warn">Matches developer signature.</span> This APK is signed by the developer — the signature matches the official release.'
     : '<br><span class="warn">Not distributed on Google Play — scan result only.</span> This app is not on Google Play; check the scan result above once it exists before installing.';
-  const known = (v) => tbd(v) !== 'tbd';
-  const workParts = [];
-  if (known(a.mod_base_version)) workParts.push(`Built on ${esc(a.name.replace(/ Mod$/, ''))} v${esc(a.mod_base_version)}`);
-  if (known(a.mod_uploader)) workParts.push(`Uploaded by <b>${esc(a.mod_uploader)}</b>`);
-  if (known(a.mod_working_percent)) workParts.push(`<b>${esc(a.mod_working_percent)} working</b>`);
-  const workLine = workParts.length ? `<div class="work">${workParts.join(' · ')}</div>` : '';
-  const modnotes = isMod ? `<div class="modnotes"><h2>What this mod changes</h2><ul>${
-    (a.mod_changes || []).map((c) => `<li>${esc(c)}</li>`).join('')
-  }</ul>${workLine}</div>` : '';
   const shots = (a.screenshots || []).map((label, i) =>
     `<div class="shot"><div class="big">${esc(a.icon_initials)}</div><div class="cap">Screenshot — ${esc(label)}</div></div>`).join('');
   const vers = (a.old_versions && a.old_versions.length)
@@ -326,7 +314,6 @@ function appPage(a, allApps) {
     STATS: stats.join(' · '),
     DOWNLOAD_PRIMARY: dlPrimary,
     TRUST_VARIANT: trustVariant,
-    MODNOTES: modnotes,
     SHOTS: shots,
     DESCRIPTION: desc,
     OLD_VERSIONS: vers,
@@ -361,7 +348,7 @@ function main() {
   write('index.html', fill(homeTpl, {
     HEAD: head({
       title: 'ApkNitro — Fast APK Downloads',
-      description: `Download Android APKs and mods on ApkNitro. ${apps.length} apps listed — direct downloads, no account needed.`,
+      description: `Download Android APKs on ApkNitro. ${apps.length} apps listed — direct downloads, no account needed.`,
       canonical: SITE_URL + '/',
       ogImage: SITE_URL + '/assets/logos/icon-red.svg',
       jsonLd: null,
@@ -396,7 +383,6 @@ function main() {
   const cats = [
     ['apps', 'All apps', 'Every APK listed on ApkNitro', apps],
     ['games', 'Games', 'Games on ApkNitro', apps.filter((a) => a.category === 'Games')],
-    ['mods', 'Mods', 'Modified APKs on ApkNitro', apps.filter((a) => a.signed_type === 'mod')],
   ];
   for (const [slug, heading, sub, list] of cats) {
     write(`${slug}/index.html`, fill(catTpl, {
@@ -433,7 +419,7 @@ function main() {
   write('search/index.html', fill(searchTpl, {
     HEAD: head({
       title: 'Search APKs — ApkNitro',
-      description: `Search ${apps.length} Android APKs and mods on ApkNitro.`,
+      description: `Search ${apps.length} Android APKs on ApkNitro.`,
       canonical: SITE_URL + '/search/',
       ogImage: SITE_URL + '/assets/logos/icon-red.svg',
       jsonLd: null,

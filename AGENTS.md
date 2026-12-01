@@ -47,7 +47,7 @@ example of the right order.
   shadow. Sticky at top. The navy hero band below it is unchanged.
 - Logo lockup: red leaning-N icon + "APKNITRO" wordmark in Midnight Navy
   (off-white in dark). Never ".com", never a red wordmark.
-- Nav: Home, Apps, Games, Mods, Top Charts, each with a small icon.
+- Nav: Home, Apps, Games, Top Charts, each with a small icon.
   Inactive nav is metadata #475569 (#9AA7BD dark); the ACTIVE page is
   Nitro Red #E10600 (#FF3B46 dark) — a deliberate exception to fix #2's
   one-red-element rule, which otherwise still holds. Do not "fix" the
@@ -79,8 +79,8 @@ example of the right order.
 
 ## The 11 debate fixes (all must hold on every page)
 1. Trust strip in the first viewport under the download button, honest
-   variant only: Play-signed "Matches developer signature"; mod
-   "Re-signed by uploader — scan result only". Never a bare "100% safe".
+   variant only: Play-signed "Matches developer signature"; third-party
+   "Not distributed on Google Play — scan result only". Never a bare "100% safe".
    Never invent a SHA-256 or scan date — placeholder until a real scan
    exists. Never use the word "verified" for an APK that has not been
    scanned. Never claim "Scanned with 70+ engines" without a real scan.
@@ -111,8 +111,9 @@ example of the right order.
    search-first hero was tried and REJECTED by the user 2026-11-25
    ("old was good") — do not reintroduce it.
    Flat look: no gradients, no glass, no shadows except the button.
-8. Mod pages have a mod-notes block (what the mod changes, base version,
-   uploader, working %) — only where the data is real, else "tbd".
+8. ApkNitro is an APK site, not a mod APK site (2026-12-01, owner
+   decision): no mod apps, no Mods page/nav, no "mod" wording anywhere
+   on the site. Official APKs only.
 9. Sticky bottom download bar in the thumb zone — the SAME button
    relocated when the primary scrolls out of view, not a second CTA.
 10. Page budget ≤1 MB, WebP icons, two fonts only.

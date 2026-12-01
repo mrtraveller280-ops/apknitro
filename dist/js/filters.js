@@ -14,11 +14,9 @@ export function init() {
     chip.classList.add('on');
     rowsBox.querySelectorAll('.row').forEach(function (row) {
       var cat = row.getAttribute('data-cat');
-      var mod = row.getAttribute('data-mod') === '1';
       var show = f === 'all'
         || (f === 'Games' && cat === 'Games')
-        || (f === 'Apps' && cat !== 'Games')
-        || (f === 'Mods' && mod);
+        || (f === 'Apps' && cat !== 'Games');
       row.hidden = !show;
     });
   });

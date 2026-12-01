@@ -207,11 +207,6 @@ img, svg { display: block; }
 .trust .copybtn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 6px; font-size: 11.5px; font-weight: 600; padding: 3px 9px; margin-left: 6px; }
 .trust .warn { color: var(--amber-text); font-weight: 600; }
 
-.modnotes { margin: 10px 16px 0; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.65; }
-.modnotes h2 { font-family: var(--font-display); font-weight: 800; font-size: 13px; margin-bottom: 6px; }
-.modnotes li { margin-left: 18px; margin-bottom: 2px; }
-.modnotes .work { margin-top: 8px; font-size: 12.5px; color: var(--meta); }
-.modnotes .work b { color: var(--green); }
 
 .shots { padding: 14px 16px 0; }
 .shots h2 { font-family: var(--font-display); font-weight: 800; font-size: 15px; margin-bottom: 10px; }

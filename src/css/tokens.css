@@ -1,0 +1,150 @@
+/* ApkNitro design tokens — the ONLY place hex colours may appear.
+   Three tiers: primitive -> semantic -> component.
+   Dark theme is a second palette, not an inversion. */
+
+:root {
+  /* --- primitives --- */
+  --p-red: #E10600;
+  --p-red-dark: #FF3B46;
+  --p-navy: #0B1B30;
+  --p-navy-2: #101828;
+  --p-navy-3: #16283F;
+  --p-navy-4: #22385C;
+  --p-navy-line: #2A3D5C;
+  --p-navy-line-2: #3A4E73;
+  --p-offwhite: #F7F8FA;
+  --p-white: #FFFFFF;
+  --p-nearblack: #0E1116;
+  --p-black: #111111;
+  --p-green: #16A34A;
+  --p-green-text: #15803D;
+  --p-green-light: #4ADE80;
+  --p-amber: #D97706;
+  --p-amber-text: #92400E;
+  --p-amber-light: #FBBF24;
+  --p-meta: #475569;
+  --p-meta-dark: #9AA7BD;
+  --p-line: #E3E7EE;
+  --p-line-2: #CBD3DE;
+  --p-line-dark: #26334A;
+  --p-ink-soft: #1A2233;
+  --p-ink-soft-2: #33415C;
+  --p-ink-soft-3: #5B6577;
+  --p-nav-text: #B9C4D6;
+  --p-nav-placeholder: #7C8AA5;
+  --p-hero-sub: #C7D0DE;
+  --p-grey-bg: #E9EDF2;
+  --p-shadow-red: rgba(225, 6, 0, 0.28);
+  --p-shadow-header: rgba(0, 0, 0, 0.18);
+  --p-shadow-bar: rgba(0, 0, 0, 0.12);
+  --p-scrim: rgba(0, 0, 0, 0.55);
+  --p-hero-overlay: rgba(11, 27, 48, 0.55);
+  --p-hero-overlay-light: rgba(247, 248, 250, 0.80);
+
+  /* --- semantic --- */
+  --red: var(--p-red);
+  --navy: var(--p-navy);
+  --bg: var(--p-offwhite);
+  --surface: var(--p-white);
+  --ink: var(--p-navy);
+  --meta: var(--p-meta);
+  --line: var(--p-line);
+  --green: var(--p-green-text);
+  --amber: var(--p-amber);
+  --amber-text: var(--p-amber-text);
+
+  /* --- component --- */
+  --btn-navy: var(--p-navy);
+  --btn-navy-hover: var(--p-navy-3);
+  /* Floating Back to top button: navy circle, white arrow. --btn-navy is
+     already overridden in dark mode (#22385C), so the button stays
+     visible on the dark navy page without a separate dark value. */
+  --to-top-bg: var(--btn-navy);
+  --to-top-bg-hover: var(--btn-navy-hover);
+  --to-top-text: var(--p-white);
+  --header-bg: var(--p-navy);
+  --header-text: var(--p-white);
+  --header-bar-bg: var(--p-white);
+  --header-bar-text: var(--p-navy);
+  --header-bar-nav: var(--p-meta);
+  /* Hero input tokens were named --header-input-* but only the hero
+     search ever used them (the header search uses --bg/--ink/--line);
+     renamed to --hero-input-* and given light-mode values here.
+     HERO WASH FIX 2026-11-27 (user-directed): hero is navy in BOTH
+     themes — the :root hero tokens now take the dark values proven
+     in dark mode (white text, navy bg, 0.55 navy overlay), so the
+     icons read rich in light mode too. --p-hero-overlay-light is
+     now unused. */
+  --hero-text: var(--p-white);
+  --hero-bg: var(--p-navy);
+  --hero-sub: var(--p-hero-sub);
+  --hero-overlay: var(--p-hero-overlay);
+  --hero-input-bg: var(--p-navy-3);
+  --hero-input-border: var(--p-navy-line);
+  --hero-input-text: var(--p-white);
+  --hero-input-placeholder: var(--p-nav-placeholder);
+  --hero-btn-bg: var(--p-white);
+  --hero-btn-text: var(--p-navy);
+  --hero-btn-border: transparent;
+  --chip-border: var(--line);
+  --chip-on-bg: var(--navy);
+  /* Footer: LIGHT mode is an off-white block with navy text (2026-11-25:
+     the theme switch must visibly change the footer). Dark keeps navy. */
+  --foot-bg: var(--p-offwhite);
+  --foot-text: var(--p-navy);
+  --foot-heading: var(--p-navy);
+  --foot-link: var(--p-meta);
+  --foot-line: var(--p-line);
+  --card-strip: var(--p-offwhite);
+  --star: var(--p-navy);
+  --trust-border: var(--green);
+  --shadow-primary: var(--p-shadow-red);
+  --shadow-header: var(--p-shadow-header);
+  --shadow-sticky: var(--p-shadow-bar);
+  --scrim: var(--p-scrim);
+
+  /* --- type --- */
+  --font-display: 'Montserrat', 'Arial', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: var(--p-navy);
+  --surface: var(--p-navy-2);
+  --ink: var(--p-offwhite);
+  --meta: var(--p-meta-dark);
+  --line: var(--p-line-dark);
+  --green: var(--p-green-light);
+  --amber-text: var(--p-amber-light);
+  --red: var(--p-red-dark);
+  --btn-navy: var(--p-navy-4);
+  --btn-navy-hover: var(--p-navy-line-2);
+  --header-bar-bg: var(--p-nearblack);
+  --header-bar-text: var(--p-offwhite);
+  --header-bar-nav: var(--p-meta-dark);
+  --card-strip: var(--p-navy-2);
+  --star: var(--p-offwhite);
+  --chip-border: var(--line);
+  /* Active filter chip: in dark mode the old --navy bg (#0B1B30) was
+     nearly identical to the chip surface (#101828), so the active state
+     was invisible and the filter looked dead. Lighter navy here. */
+  --chip-on-bg: var(--p-navy-4);
+  /* Hero: dark keeps the navy overlay + white text over the same image;
+     light is a light wash with navy text. Footer: dark keeps the navy
+     block; light is off-white (see :root). */
+  --hero-text: var(--p-white);
+  --hero-bg: var(--p-navy);
+  --hero-sub: var(--p-hero-sub);
+  --hero-overlay: var(--p-hero-overlay);
+  --hero-input-bg: var(--p-navy-3);
+  --hero-input-border: var(--p-navy-line);
+  --hero-input-text: var(--p-white);
+  --hero-input-placeholder: var(--p-nav-placeholder);
+  --hero-btn-border: transparent;
+  --foot-bg: var(--p-navy);
+  --foot-text: var(--p-offwhite);
+  --foot-heading: var(--p-white);
+  --foot-link: var(--p-nav-text);
+  --foot-line: var(--p-navy-line);
+}

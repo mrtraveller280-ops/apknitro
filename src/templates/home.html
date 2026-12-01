@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{HEAD}}
+</head>
+<body id="top" class="home">
+{{HEADER}}
+<main class="wrap">
+  <section class="s-hero">
+    <div class="hero-text">
+      <h1>Fast APKs. <em>Direct</em> downloads.</h1>
+      <p>10 Android APKs and mods in one place — direct downloads, no account needed.</p>
+      <p class="hero-intro">ApkNitro puts popular Android APKs and mods in one place. Every app shows its version, size and category up front, so you know exactly what you're getting — no account, no waiting, just search and download.</p>
+      <form class="hero-search" action="/search/" method="get" role="search">
+        <input type="search" name="q" placeholder="Search apps &amp; games…" aria-label="Search apps">
+        <button type="submit">Search</button>
+      </form>
+      <a class="hero-cta" href="#trending">Browse Apps</a>
+    </div>
+  </section>
+
+  {{CAROUSEL}}
+
+  <section class="s-sec" id="trending" aria-labelledby="trending-h">
+    <div class="sec-head">
+      <div>
+        <h2 id="trending-h"><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>Trending now</h2>
+        <p class="sub">Most downloaded this week</p>
+      </div>
+      <a class="view-all" href="/apps/">View all →</a>
+    </div>
+    <div class="chips" id="filter-chips">
+      <a href="/" class="on" data-filter="all">All</a>
+      <a href="/games/" data-filter="Games">Games</a>
+      <a href="/apps/" data-filter="Apps">Apps</a>
+      <a href="/mods/" data-filter="Mods">Mods</a>
+      <a href="/charts/" data-filter="editors">Top charts</a>
+    </div>
+    <div class="rows" id="trend-rows">{{ROWS_TRENDING}}</div>
+  </section>
+
+  <section class="s-sec" aria-labelledby="latest-h">
+    <div class="sec-head">
+      <h2 id="latest-h"><span class="sec-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1Z"/></svg></span>Latest Apps</h2>
+      <a class="view-all" href="/apps/">View all →</a>
+    </div>
+    <div class="app-grid">{{GRID_LATEST}}</div>
+  </section>
+
+  <section class="s-sec" aria-labelledby="charts-h">
+    <div class="sec-head">
+      <div>
+        <h2 id="charts-h"><span class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="20" x2="5" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="19" y1="20" x2="19" y2="14"/></svg></span>Top charts</h2>
+        <p class="sub">Top free apps · this week</p>
+      </div>
+      <a class="view-all" href="/charts/">View all →</a>
+    </div>
+    <div class="rows" id="chart-rows">{{ROWS_CHARTS}}</div>
+  </section>
+</main>
+{{FOOTER}}
+{{SCRIPTS}}
+</body>
+</html>
